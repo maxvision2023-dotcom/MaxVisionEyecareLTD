@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaxVision Eyecare LTD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #E50914;
+      --primary-dark: #B20710;
+      --primary-light: #FF4D4D;
+      --accent: #FF1A1A;
+      --dark: #0A0A0A;
+      --darker: #000000;
+      --card: #111111;
+      --card-hover: #1A1A1A;
+      --text: #FFFFFF;
+      --text-muted: #B0B0B0;
+      --text-subtle: #808080;
+      --border: #222222;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --glow: rgba(229, 9, 20, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--darker);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; transition: color 0.3s; }
+
+    /* Navigation */
+    nav {
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(12px);
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 1200px; margin: 0 auto; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); letter-spacing: -0.5px; }
+    .logo span { color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--primary); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 25px; height: 3px; background: var(--text); border-radius: 2px; }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 2rem 4rem;
+      background: radial-gradient(ellipse at center, var(--card) 0%, var(--darker) 70%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(229,9,20,0.08) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text); }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+    .btn {
+      display: inline-block; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 600;
+      font-size: 1rem; transition: all 0.3s; cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 20px rgba(229, 9, 20, 0.4); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 6px 30px rgba(229, 9, 20, 0.6); }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); margin-left: 1rem; }
+    .btn-outline:hover { background: var(--primary); color: white; }
+    .btn-whatsapp { background: #25D366; color: white; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+    .btn-whatsapp:hover { background: #1ebe57; transform: translateY(-2px); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+
+    /* Sections */
+    section { padding: 5rem 2rem; }
+    .section-container { max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 1rem; color: var(--text); }
+    .section-title span { color: var(--primary); }
+    .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 3rem; font-size: 1.1rem; }
+
+    /* Offers Banner */
+    .offers {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 3rem 2rem; text-align: center;
+    }
+    .offers-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .offer-item { background: rgba(0,0,0,0.3); border-radius: 16px; padding: 1.5rem; color: white; }
+    .offer-item h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .offer-item p { opacity: 0.9; }
+
+    /* Services */
+    .services { background: var(--dark); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;
+    }
+    .service-card {
+      background: var(--card); border-radius: 16px; padding: 2.5rem 2rem;
+      border: 1px solid var(--border); transition: all 0.3s;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 40px var(--glow); }
+    .service-icon { width: 60px; height: 60px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .service-card h3 { font-size: 1.3rem; margin-bottom: 0.75rem; color: var(--text); }
+    .service-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    /* About */
+    .about { background: var(--darker); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-image {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; box-shadow: 0 20px 60px rgba(229, 9, 20, 0.2);
+    }
+    .about-content h2 { font-size: 2.2rem; margin-bottom: 1rem; color: var(--text); }
+    .about-content h2 span { color: var(--primary); }
+    .about-content p { color: var(--text-muted); margin-bottom: 1rem; }
+    .about-features { list-style: none; margin-top: 1.5rem; }
+    .about-features li { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: var(--text-muted); }
+    .about-features li::before { content: "✓"; color: var(--primary); font-weight: 700; }
+
+    /* Stats */
+    .stats { background: var(--card); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;
+    }
+    .stat-item { text-align: center; padding: 2rem; }
+    .stat-number { font-size: 3rem; font-weight: 700; color: var(--primary); }
+    .stat-label { color: var(--text-muted); font-size: 1rem; margin-top: 0.5rem; }
+
+    /* Contact */
+    .contact { background: var(--dark); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .contact-info h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--text); }
+    .contact-info p { color: var(--text-muted); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .contact-info a { color: var(--primary); }
+    .contact-info a:hover { text-decoration: underline; }
+    .whatsapp-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #25D366; color: white; padding: 0.75rem 1.5rem;
+      border-radius: 50px; font-weight: 600; margin-top: 1rem;
+      transition: all 0.3s; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    }
+    .whatsapp-cta:hover { background: #1ebe57; transform: translateY(-2px); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+    .contact-form { background: var(--card); padding: 2.5rem; border-radius: 16px; border: 1px solid var(--border); }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 1rem; background: var(--dark); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); font-family: inherit; font-size: 1rem; transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed; bottom: 30px; right: 30px; z-index: 999;
+      background: #25D366; color: white; width: 60px; height: 60px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+      transition: all 0.3s; animation: bounce 2s infinite;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7); }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    /* Footer */
+    footer { background: var(--darker); border-top: 1px solid var(--border); padding: 3rem 2rem 2rem; }
+    .footer-container { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .logo { font-size: 1.5rem; margin-bottom: 1rem; display: inline-block; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+    .footer-links h4 { color: var(--text); font-size: 1rem; margin-bottom: 1rem; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { color: var(--text-muted); font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--primary); }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 2rem; text-align: center; color: var(--text-subtle); font-size: 0.85rem; }
+
+    /* Social */
+    .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+    .social-links a {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--card);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); transition: all 0.3s; color: var(--text-muted);
+    }
+    .social-links a:hover { background: var(--primary); border-color: var(--primary); color: white; transform: translateY(-3px); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; }
+      .btn-outline { margin-left: 0; margin-top: 1rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image { height: 250px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .whatsapp-float { width: 50px; height: 50px; font-size: 1.5rem; bottom: 20px; right: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">MaxVision<span>Eyecare</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>See the World with <span>MaxVision</span></h1>
+      <p>Your trusted eyecare partner at 19 Grants Pen, Kingston. Professional eye exams, stylish frames, and quality lenses at unbeatable prices.</p>
+      <a href="https://wa.me/18765336382" target="_blank" class="btn btn-whatsapp">💬 Chat on WhatsApp</a>
+      <a href="#offers" class="btn btn-outline">View Our Offers</a>
+    </div>
+  </section>
+
+  <section class="offers" id="offers">
+    <div class="section-container">
+      <h2 class="section-title" style="color: white; margin-bottom: 2rem;">🔥 Exclusive <span style="color: #000;">Offers</span></h2>
+      <div class="offers-grid">
+        <div class="offer-item">
+          <h3>FREE Eye Exams</h3>
+          <p>Comprehensive eye examinations at no cost to you!</p>
+        </div>
+        <div class="offer-item">
+          <h3>FREE Frame Fittings</h3>
+          <p>Get the perfect fit with our complimentary fitting service.</p>
+        </div>
+        <div class="offer-item">
+          <h3>20% OFF Lenses</h3>
+          <p>Save big on all prescription lenses — limited time offer!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-container">
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <p class="section-subtitle">Everything you need for perfect vision and stylish looks</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">👁️</div>
+          <h3>Eye Examinations</h3>
+          <p>Thorough vision checks by trained professionals to ensure your eyes are healthy and your prescription is accurate.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">👓</div>
+          <h3>Frame Fittings</h3>
+          <p>Expert fitting service to ensure your glasses sit comfortably and look great on your face.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <h3>Prescription Lenses</h3>
+          <p>High-quality lenses crafted to your exact prescription with anti-glare and UV protection options.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💎</div>
+          <h3>Clear Line Optical</h3>
+          <p>Premium Clear Line Optical frames — durable, stylish, and designed for everyday comfort.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🎨</div>
+          <h3>Plastic & Metal Frames</h3>
+          <p>Wide selection of plastic and metal frames in various colours and styles to match your personality.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🛡️</div>
+          <h3>Lens Protection</h3>
+          <p>Anti-scratch, anti-reflective, and UV protective coatings available for all lenses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-image">👁️</div>
+        <div class="about-content">
+          <h2>About <span>MaxVision</span></h2>
+          <p>MaxVision Eyecare LTD is your local eyecare provider at 19 Grants Pen, Kingston, Jamaica. We believe everyone deserves clear vision without breaking the bank.</p>
+          <p>That's why we offer free eye exams, free frame fittings, and great discounts on lenses. Whether you need plastic frames, metal frames, or premium Clear Line Optical frames, we've got you covered.</p>
+          <ul class="about-features">
+            <li>Free comprehensive eye exams</li>
+            <li>Free professional frame fittings</li>
+            <li>20% off all prescription lenses</li>
+            <li>Clear Line Optical, plastic & metal frames</li>
+            <li>Friendly, experienced staff</li>
+            <li>Locally owned at 19 Grants Pen, Kingston</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="section-container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">FREE</div>
+          <div class="stat-label">Eye Exams</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">FREE</div>
+          <div class="stat-label">Frame Fittings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">20%</div>
+          <div class="stat-label">Off Lenses</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <p class="section-subtitle">Visit us at 19 Grants Pen or reach out anytime</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <p>📍 <strong>Location:</strong> 19 Grants Pen, Kingston, Jamaica</p>
+          <p>📞 <strong>Phone:</strong> <a href="tel:+18765336382">(876) 533-6382</a></p>
+          <p>📧 <strong>Email:</strong> <a href="mailto:info@maxvisioneyecare.com">info@maxvisioneyecare.com</a></p>
+          <p>📱 <strong>Instagram:</strong> <a href="https://instagram.com/maxvision_eyecareltd" target="_blank">@maxvision_eyecareltd</a></p>
+          <p>🕐 <strong>Hours:</strong> Mon–Sat, 9:00 AM – 6:00 PM</p>
+          <a href="https://wa.me/18765336382" target="_blank" class="whatsapp-cta">💬 Chat with us on WhatsApp</a>
+          <div class="social-links" style="margin-top: 1.5rem;">
+            <a href="https://instagram.com/maxvision_eyecareltd" target="_blank" title="Instagram">📸</a>
+            <a href="#" target="_blank" title="TikTok">🎵</a>
+            <a href="#" target="_blank" title="Facebook">📘</a>
+            <a href="https://wa.me/18765336382" target="_blank" title="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="(876) 555-1234" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a href="https://wa.me/18765336382" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">💬</a>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">MaxVision<span>Eyecare</span></a>
+          <p>Your trusted local eyecare provider at 19 Grants Pen, Kingston. Clear vision, stylish frames, unbeatable prices.</p>
+          <div class="social-links">
+            <a href="https://instagram.com/maxvision_eyecareltd" target="_blank">📸</a>
+            <a href="#" target="_blank">🎵</a>
+            <a href="#" target="_blank">📘</a>
+            <a href="https://wa.me/18765336382" target="_blank">💬</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Eye Exams</a></li>
+            <li><a href="#services">Frame Fitting</a></li>
+            <li><a href="#services">Lenses</a></li>
+            <li><a href="#services">Clear Line Optical</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+18765336382">(876) 533-6382</a></li>
+            <li><a href="#">19 Grants Pen, Kingston</a></li>
+            <li><a href="https://instagram.com/maxvision_eyecareltd">@maxvision_eyecareltd</a></li>
+            <li><a href="https://wa.me/18765336382">WhatsApp Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 MaxVision Eyecare LTD. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
